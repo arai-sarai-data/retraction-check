@@ -39,7 +39,9 @@ def rw_csv():
     d = oc.RAW / "rw"
     try:
         if (d / ".git").exists():
-            subprocess.run(["git", "-C", str(d), "pull", "-q", "--depth", "1"], check=True, timeout=900)
+            # 浅いcloneは pull だと「unrelated histories」で失敗するので、最新だけ取って置き換える
+            subprocess.run(["git", "-C", str(d), "fetch", "-q", "--depth", "1", "origin"], check=True, timeout=900)
+            subprocess.run(["git", "-C", str(d), "reset", "-q", "--hard", "FETCH_HEAD"], check=True, timeout=300)
         else:
             subprocess.run(["git", "clone", "-q", "--depth", "1", RW_GIT, str(d)], check=True, timeout=900)
         csvs = sorted(d.glob("*.csv"), key=lambda p: p.stat().st_size, reverse=True)
