@@ -17,6 +17,7 @@
   function fmt(v, f) {
     if (v == null || v === "" || (typeof v === "number" && isNaN(v))) return "—";
     if (typeof v !== "number") return esc(v);
+    if (f === "year") return String(Math.round(v));
     var loc = LANG === "en" ? "en-US" : "ja-JP";
     if (f === "pct") return (v * 100).toLocaleString(loc, { maximumFractionDigits: 1 }) + "%";
     if (f === "pct100") return v.toLocaleString(loc, { maximumFractionDigits: 1 }) + "%";

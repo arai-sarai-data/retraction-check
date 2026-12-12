@@ -140,7 +140,7 @@ def run():
           "columns": [{"key": "title", "label": "論文", "label_en": "Paper", "type": "link"},
                       {"key": "after", "label": "撤回後の引用", "label_en": "Citations after", "type": "num", "bar": True},
                       {"key": "cited", "label": "被引用数（全体）", "label_en": "All citations", "type": "num"},
-                      {"key": "year", "label": "撤回年", "label_en": "Retracted", "type": "num"},
+                      {"key": "year", "label": "撤回年", "label_en": "Retracted", "type": "num", "fmt": "year"},
                       {"key": "reason", "label": "撤回理由（RW分類）", "label_en": "Reason (RW)"}],
           "method": meth, "method_en": meth_en, "share_label": "title", "share_value": "after"}]
     jr = sorted([{"name": k, "n": v} for k, v in journals.items()], key=lambda x: -x["n"])
